@@ -30,6 +30,7 @@ These exist and work, but you should not depend on them yet.
 | Feature | Status |
 |---------|--------|
 | **Multi-user**: accounts, per-KB permissions, anonymous readers, shared or internet-facing servers | Being hardened every release, but not yet a boundary between people who should not see each other's data. Treat every KB on a shared instance as readable by every user of it. |
+| **Web UI and `pyrite serve`** | Outside the supported single-operator CLI and MCP surface. |
 | **Postgres backend** | Experimental. SQLite is the supported index. |
 | **journalism-investigation extension** | Its MCP tools are unsupported until the 0.28 plugin/API contract. |
 | **zettelkasten, encyclopedia, social** | Example plugins: reference code for plugin authors, not supported products. |

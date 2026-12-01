@@ -5,7 +5,7 @@ order: 8
 section: reference
 ---
 
-Pyrite includes an optional SvelteKit 2 + Svelte 5 frontend for browsing, visualization, and oversight.
+Pyrite includes an optional SvelteKit 3 + Svelte 5 frontend for browsing, visualization, and oversight.
 
 ## Editor
 
