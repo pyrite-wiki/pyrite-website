@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { counts } from "../data/release";
 
 const extensions = [
   {
@@ -7,7 +8,7 @@ const extensions = [
     status: "supported",
     purpose: "Software project management",
     types: "ADRs, components, backlog items, standards, runbooks",
-    tools: "sw_adrs, sw_backlog, sw_new_adr, sw_components, sw_standards",
+    tools: "sw_adrs, sw_backlog, sw_create_adr, sw_component, sw_standards",
   },
   {
     name: "zettelkasten",
@@ -106,7 +107,7 @@ const statusStyle: Record<string, string> = {
     <div class="mt-16">
       <h2 class="text-2xl font-bold mb-4">Build your own</h2>
       <p class="text-text-secondary mb-6">
-        The plugin protocol exposes 19 extension points. A minimal plugin is a
+        The plugin protocol exposes {counts.extensionPoints} extension points. A minimal plugin is a
         Python class with a <code class="text-text-primary">name</code> attribute
         and one or more methods.
       </p>

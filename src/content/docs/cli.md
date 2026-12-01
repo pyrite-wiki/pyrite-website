@@ -53,7 +53,7 @@ pyrite create --kb=research --type=person --title="Jane Doe" \
 pyrite task create -k research --title "Check the 2024 filings"
 pyrite task list -k research
 pyrite task claim <task-id> -k research -a agent:claude   # atomic: parallel agents never take the same task
-pyrite task update <task-id> -k research --status review
+pyrite task update <task-id> -k research --status in_progress   # claimed -> review is refused; walk claimed -> in_progress -> review
 pyrite task get <task-id>
 ```
 
@@ -74,8 +74,10 @@ pyrite index health -k research
 # Embed queued entries (semantic search is eventually consistent)
 pyrite index embed
 
-# Auto-discover KBs by kb.yaml presence
-pyrite kb discover
+# List the KBs found under a path (any folder with a kb.yaml); registers nothing
+pyrite kb discover ~/notes
+# Register the ones it finds
+pyrite kb discover ~/notes --add
 
 # Files with no id: line, and the id each has today (from its title)
 pyrite ids missing -k research

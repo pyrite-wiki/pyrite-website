@@ -9,11 +9,12 @@ Pyrite's plugin protocol lets extensions hook into nearly every part of the syst
 
 ## Extension points
 
-The protocol exposes 19 methods. Implement only the ones you need.
+The protocol exposes %%extensionPoints%% methods. Implement only the ones you need.
 
 | Method | Purpose |
 |--------|---------|
 | `get_entry_types()` | Custom entry types with serialization |
+| `get_type_mappings()` | Core types this plugin stores as one of its own, such as `{"event": "investigation_event"}`: a create that names the core type in a KB the plugin is active for stores the plugin's type. Subclassing a core class does not map it |
 | `get_kb_types()` | Custom KB types |
 | `get_type_metadata()` | Field definitions, AI instructions, presets |
 | `get_field_schemas()` | Reusable field schema definitions |

@@ -16,18 +16,17 @@
  *   tests -> python -m pytest --collect-only -q | tail -1
  */
 export const release = {
-  version: "0.26.3",
-  date: "2026-11-16",
-  url: "https://github.com/pyrite-wiki/pyrite/releases/tag/v0.26.3",
+  version: "0.26.4",
+  date: "2026-11-18",
+  url: "https://github.com/pyrite-wiki/pyrite/releases/tag/v0.26.4",
   /** Set true when a release carries fixes users should upgrade for. */
-  security: true,
-  securityNote:
-    "If you run pyrite serve, upgrade. A request over REST or MCP-over-HTTP now gets only the git credential you configure for it, learns nothing from files outside a KB, sees only text Pyrite wrote for it, and gets exactly the default_role your config.yaml says. Private repositories reached over the network need a git_credentials entry. The local CLI and stdio MCP are unchanged.",
+  security: false,
+  securityNote: "",
   /** One line for the homepage banner. Keep it short: it sits beside the version. */
-  bannerNote: "Security release for anyone running pyrite serve. Network git over a private repository now needs a git_credentials entry.",
-  /** The headline for this release, from the 0.26.3 release notes. */
+  bannerNote: "A create stores the type you named, and one unreadable KB no longer stops every command. Read the upgrade notes: -f key=a,b no longer splits on commas.",
+  /** The headline for this release, from the 0.26.4 release notes. */
   headline:
-    "A network call borrows nothing of the server account, continued (ADR-0052): network git gets only the credential you grant it, reads stay inside the KB, responses carry only Pyrite's own text, and default_role is exactly what config.yaml says.",
+    "Note typing and symlink identity: a create stores the type you named, a link to another entry file of the same KB is an alias of that entry, and a KB, folder or kb.yaml Pyrite cannot read no longer stops every command or empties the index: it is named, and its rows are kept.",
 } as const;
 
 export const counts = {
@@ -41,9 +40,9 @@ export const counts = {
   mcpWriteAdds: 31,
   mcpAdminAdds: 9,
   extensions: 5,
-  extensionPoints: 19,
+  extensionPoints: 20,
   entryTypes: 11,
-  /** `pytest --collect-only` at v0.26.3: 26066/26092 collected (collected, not passing). */
+  /** `pytest --collect-only` at v0.26.3: 26066/26092 collected (collected, not passing). NOT re-measured for v0.26.4. */
   tests: "26,000+",
 } as const;
 
@@ -85,48 +84,90 @@ export const status = {
 } as const;
 
 /**
- * Community figures as of v0.25.7 (2026-10-13). Measured, not asserted:
+ * Community figures as of v0.26.4 (tag 2026-11-18, measured 2026-12-01).
+ * Measured, not asserted (RELEASING.md section 2a):
  *   mergedPrs/outsidePrs -> `gh pr list --state merged`, merged on or before
- *     the tag, dependabot excluded.
- *   contributors -> GitHub's contributor list plus commit authors and
- *     Co-authored-by trailers, with people who commit under two names
- *     counted once.
+ *     the tag, bots (dependabot) excluded. outsidePrs = not by the maintainer.
+ *   contributors -> merged-PR authors plus commit authors and Co-authored-by
+ *     trailers at the tag (AI assistants and bots excluded), each mapped to one
+ *     GitHub login: Saturday-boyi's commits are Gambit-Checkmate's (the same
+ *     account owns that email); the co-author credit on sb123sb123's PRs for
+ *     the name 张峻祎 is counted as sb123sb123 (not confirmed by the person).
+ *   deletedAccounts -> people with code in the release whose GitHub account no
+ *     longer exists (user id answers 404, so deleted, not renamed): they are
+ *     counted but not linked.
+ *   openPrs -> open on 2026-12-01.
  */
 export const community = {
   /** People with code in the release, the maintainer included. */
-  people: 23,
-  outsideContributors: 22,
+  people: 60,
+  outsideContributors: 59,
   /** The release the site last compared against, and its outside contributors. */
   previousVersion: "0.24.3",
   outsideContributorsAtPrevious: 6,
-  mergedPrs: 354,
-  outsidePrs: 77,
-  /** Open PRs on 2026-10-13, and how many of them are from contributors. */
-  openPrs: 62,
-  openPrsFromContributors: 59,
-  /** GitHub logins, most merged work first. */
+  mergedPrs: 729,
+  outsidePrs: 279,
+  /** Open PRs on 2026-12-01, and how many of them are from contributors. */
+  openPrs: 17,
+  openPrsFromContributors: 17,
+  /** Outside contributors whose GitHub account has since been deleted. */
+  deletedAccounts: 4,
+  /** GitHub logins that resolve, most merged work first, then credited-only. */
   contributors: [
+    "ANO3457",
     "makiaveli1",
     "sb123sb123",
-    "ANO3457",
-    "zhongxiao-chang",
+    "prateeknitcse",
+    "jinchuntan",
+    "swastiktawate",
+    "Mohit-Gaur75",
+    "nosmile99",
     "berkay-byte",
     "AbelTomato",
     "AsyncLegs",
-    "Gambit-Checkmate",
+    "KingEmma7",
+    "Lorenzo-grt",
+    "sarankumar1325",
+    "ayushkrsingh946",
+    "deepit20",
+    "Enard52",
     "fatihcvs",
-    "HarshRajSinghania",
-    "Saturday-boyi",
+    "hiyouwhatsapp",
+    "jdotc1",
+    "rahul05ranjan",
+    "tnalbant",
+    "Vamsi-2581",
+    "zhongxiao-chang",
+    "dbdefault",
     "DYNOSuprovo",
+    "fate-lab",
     "fathirramadhan-web",
     "feliperzk",
-    "Jah-yee",
+    "gabbyb-cloud",
+    "Gambit-Checkmate",
+    "ijazabdullah127",
     "kudala-bharani",
+    "masyarakatai",
+    "Mr45401",
     "nightcityblade",
+    "Nip27",
+    "O1sumitkumar",
+    "P-r-e-m-i-u-m",
+    "Plastic-time",
+    "pratham8499",
+    "premiuslol",
+    "Primaverah",
+    "sbdhkfl",
     "ShivanshShukla",
-    "Voyagerroc-Lab",
+    "Sinkleberg",
+    "Sonike",
+    "Uddoo",
     "xuu33030",
     "YaoSong808",
     "ZhaoYJ9",
+    "zhengdaodeguL",
+    "aazminu",
+    "rupayon123",
+    "qiaobochi040726-source",
   ],
 } as const;

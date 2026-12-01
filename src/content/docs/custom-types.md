@@ -74,6 +74,6 @@ pyrite schema migrate --kb=research
 
 ## Built-in types
 
-Ten entry types ship out of the box: `note`, `person`, `organization`, `event`, `document`, `topic`, `relationship`, `timeline`, `collection`, `qa_assessment`.
+Eleven entry types ship out of the box: `note`, `person`, `organization`, `event`, `document`, `topic`, `relationship`, `timeline`, `collection`, `qa_assessment`, `task`.
 
 All entries support `aliases` for alternate names that resolve in wikilinks and autocomplete.

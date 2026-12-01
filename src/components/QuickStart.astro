@@ -11,9 +11,9 @@ const steps = [
   {
     comment: "Add an entry, then find it",
     lines: [
-      'pyrite create --type person --title "Sarah Chen" \\',
+      'pyrite create -k my-kb --type person --title "Sarah Chen" \\',
       '  --body "Engineering lead. Considering move to consulting."',
-      'pyrite search "career transition"',
+      'pyrite search "consulting"',
     ],
   },
   { comment: "Connect Claude", lines: ["pyrite mcp-setup"] },
