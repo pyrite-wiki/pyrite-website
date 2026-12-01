@@ -14,7 +14,10 @@ reads from it.
   This turns on the homepage banner. Set it back to `false` on the next release
   that does not, or the banner cries wolf.
 - `securityNote` — one or two sentences, written for someone deciding whether
-  this affects them.
+  this affects them. Empty when `security` is `false`.
+- `bannerNote` — one line. The homepage banner renders on every release (it
+  does not read `security`), so rewrite this line each time or the banner
+  repeats last release's news.
 
 ## 2. Re-verify the counts against source, not the README
 
@@ -36,6 +39,23 @@ ls extensions/
 ```
 
 Update `counts` in `src/data/release.ts` if any changed.
+
+## 1a. Grep for numbers and versions hard-coded outside `release.ts`
+
+`release.ts` is the only file that may state a version or a count, but prose
+drifts back to typing them. Before building, search for anything typed by hand:
+
+```bash
+grep -rnE '\b0\.[2-9][0-9]\.[0-9]+\b|\b[0-9]{2,3} (MCP )?tools\b|\b(read|write|admin)\b \(\+?[0-9]+\)|[0-9]+ (extension points|methods|extensions)|(Five|Six|Four) extensions|[0-9]+ (contributors|people)' src | grep -v 'src/data/release.ts\|src/content/blog/'
+```
+
+Each hit is a number that will go stale. Replace it with a value read from
+`release.ts` (in an `.astro` file, import `release` or `counts`; in a doc
+under `src/content/docs/`, write `%%version%%`, `%%extensionPoints%%`,
+`%%mcpTools%%`, `%%mcpRead%%`, `%%mcpWriteAdds%%` or `%%mcpAdminAdds%%`, which
+`src/plugins/release-tokens.mjs` fills in from `release.ts` at build time), or
+say it in words without a number. Hits that name a release on purpose, such as
+"since 0.26.3" or "removed in 0.27.0", and blog posts, stay as written.
 
 ## 2a. Re-check `status` and `community`
 
@@ -72,6 +92,30 @@ all carry install commands.
 - Installs are editable from a checkout: `pip install -e ".[all]"`.
 - Extras that exist: `server`, `cli`, `ai`, `semantic`, `postgres`, `dev`,
   `all`. Note `postgres` is **not** in `all`.
+
+## 4a. Run the homepage QuickStart under a throwaway home
+
+The commands on the homepage (`src/components/QuickStart.astro`) are copied
+into `quick-start.md`, `first-kb.md` and `extension-builder.md`. They have been
+wrong before: an entry the example search could not find, a `create` without
+`-k`. At every release, run them for real against the new tag, with a throwaway
+`HOME` so nothing touches your own config or KBs:
+
+```bash
+T=$(mktemp -d)
+export HOME=$T/home PYRITE_CONFIG_DIR=$T/cfg PYRITE_DATA_DIR=$T/data
+mkdir -p "$HOME" "$PYRITE_CONFIG_DIR" "$PYRITE_DATA_DIR" && cd "$T"
+# from a checkout of the release tag, in a venv: pip install -e ".[all]"
+pyrite init --template research --path my-kb && cd my-kb
+pyrite create -k my-kb --type person --title "Sarah Chen" \
+  --body "Engineering lead. Considering move to consulting."
+pyrite search "consulting"      # must return sarah-chen
+pyrite mcp-setup
+```
+
+Keep only commands that work as written, and make each example search match
+the entry the example just created: search matches whole words, so a phrase
+that is not in the entry finds nothing.
 
 ## 5. Build
 

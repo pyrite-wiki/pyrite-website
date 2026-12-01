@@ -37,7 +37,7 @@ pyrite create -k my-brain --type note --title "Q1 Planning Notes" \
   --tags "planning,q1"
 ```
 
-Each command creates a markdown file with YAML frontmatter. Look in the `note/` and `person/` directories to see what was generated.
+Each command creates a markdown file with YAML frontmatter. Look in the `notes/` and `people/` directories to see what was generated.
 
 ## Search
 
@@ -47,8 +47,8 @@ Now search across your entries:
 # Keyword search
 pyrite search "async standups" -k my-brain
 
-# Find entries by tag
-pyrite search "tag:engineering" -k my-brain
+# Find entries by tag (the query still has to match: this finds Sarah by "Acme")
+pyrite search "Acme" --tag engineering -k my-brain
 
 # Semantic search (if you installed pyrite[semantic])
 pyrite search "team changes" -k my-brain --mode=semantic
@@ -94,12 +94,19 @@ Claude will use Pyrite's MCP tools to search, read, and create entries in your k
 
 ## Start the web UI
 
-For a visual interface:
+The web UI is built from the `web/` directory of your clone, so from the repository root, once:
+
+```bash
+cd web && npm ci && npm run build
+```
+
+Then start the server and visit `http://localhost:8088`:
 
 ```bash
 pyrite-server
-# Visit http://localhost:8088
 ```
+
+An install from a release tag has no web UI yet: the built frontend is not packaged. The CLI and the MCP server are unaffected.
 
 The web UI gives you:
 
@@ -115,16 +122,19 @@ After these steps, your knowledge base directory looks like:
 ```
 my-brain/
   kb.yaml              # KB configuration and type definitions
-  note/
+  notes/
     q1-planning-notes.md
     switch-to-async-standups.md
-  person/
+  people/
     sarah-chen.md
+  events/              # empty until you add entries of those types
+  organizations/
+  sources/
 ```
 
-Each file is plain markdown you can edit in any text editor. The YAML frontmatter stores structured fields (type, tags, links). Git tracks all changes.
+Each file is plain markdown you can edit in any text editor. The YAML frontmatter stores structured fields (type, tags, links). Pyrite does not run `git init` for you: run it in the directory if you want every change versioned.
 
-The SQLite index (`.pyrite/index.db`) is derived — delete it and rebuild with `pyrite index build`. Your files are always the source of truth.
+The SQLite index lives outside the KB, in Pyrite's data directory (`~/.pyrite/index.db` by default; `PYRITE_DATA_DIR` moves it). It is derived: delete it and rebuild with `pyrite index build`. Your files are always the source of truth.
 
 ## Next steps
 

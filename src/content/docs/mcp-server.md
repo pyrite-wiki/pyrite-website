@@ -13,11 +13,11 @@ Each tier includes the tools from lower tiers.
 
 | Tier | Tools |
 |------|-------|
-| **read** (66) | `kb_list`, `kb_search`, `kb_get`, `kb_timeline`, `kb_tags`, `kb_backlinks`, `kb_stats`, `kb_schema`, `kb_orient`, `kb_batch_read`, `kb_batch_suggest`, `kb_discover_neighbors`, `kb_list_entries`, `kb_recent`, `kb_qa_validate`, `kb_qa_status`, `kb_read_body`, `kb_find_by_status`, `kb_find_by_assignee`, `kb_find_by_location`, `kb_find_overdue`, `kb_index_job_status`, `list_edge_types`, `task_list`, `task_status`, `task_ancestors`, `task_blocked_by`, `task_critical_path`, `task_subtree` |
-| **write** (+31) | read + `kb_create`, `kb_bulk_create`, `kb_update`, `kb_delete`, `kb_link`, `kb_qa_assess`, `task_create`, `task_update`, `task_claim`, `task_checkpoint`, `task_decompose` |
-| **admin** (+9) | write + `kb_index_sync`, `kb_manage`, `kb_commit`, `kb_push`, `kb_registry_add`, `kb_registry_remove`, `kb_registry_reindex`, `kb_registry_health` |
+| **read** (%%mcpRead%%) | `kb_list`, `kb_search`, `kb_get`, `kb_timeline`, `kb_tags`, `kb_backlinks`, `kb_stats`, `kb_schema`, `kb_orient`, `kb_batch_read`, `kb_batch_suggest`, `kb_discover_neighbors`, `kb_list_entries`, `kb_recent`, `kb_qa_validate`, `kb_qa_status`, `kb_read_body`, `kb_find_by_status`, `kb_find_by_assignee`, `kb_find_by_location`, `kb_find_overdue`, `kb_index_job_status`, `list_edge_types`, `task_list`, `task_status`, `task_ancestors`, `task_blocked_by`, `task_critical_path`, `task_subtree` |
+| **write** (+%%mcpWriteAdds%%) | read + `kb_create`, `kb_bulk_create`, `kb_update`, `kb_delete`, `kb_link`, `kb_qa_assess`, `task_create`, `task_update`, `task_claim`, `task_checkpoint`, `task_decompose` |
+| **admin** (+%%mcpAdminAdds%%) | write + `kb_index_sync`, `kb_manage`, `kb_commit`, `kb_push`, `kb_registry_add`, `kb_registry_remove`, `kb_registry_reindex`, `kb_registry_health` |
 
-106 tools at the admin tier. The tables above name the **core** tools; each
+%%mcpTools%% tools at the admin tier. The tables above name the **core** tools; each
 tier also exposes the plugin tools registered for it, which is most of the
 count. `pyrite mcp --help` generates the exact totals from the live registry —
 trust it over any number typed into a doc.
@@ -35,8 +35,9 @@ pyrite mcp --tier read
 pyrite mcp --tier admin
 ```
 
-`pyrite-admin mcp`, `pyrite-mcp serve` and `python -m pyrite.server.mcp_server`
-default to the write tier too. A hand-written config that ran `pyrite-admin mcp`
+`pyrite-admin mcp` and `python -m pyrite.server.mcp_server` default to the write
+tier too. The installed commands are `pyrite`, `pyrite-read`, `pyrite-admin` and
+`pyrite-server`. A hand-written config that ran `pyrite-admin mcp`
 with no `--tier` and relied on the admin tools must add `"--tier", "admin"`.
 
 To connect Claude Code and Claude Desktop, run `pyrite mcp-setup` (write tier;
@@ -82,4 +83,4 @@ The MCP server also exposes:
 
 ## Plugin tools
 
-Plugins add their own tools per tier. For example, the software-kb extension adds `sw_adrs`, `sw_backlog`, `sw_new_adr`, `sw_components`, and `sw_standards`.
+Plugins add their own tools per tier. For example, the software-kb extension adds `sw_adrs`, `sw_backlog`, `sw_create_adr`, `sw_component`, and `sw_standards`.

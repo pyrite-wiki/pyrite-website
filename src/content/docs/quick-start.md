@@ -44,7 +44,7 @@ pyrite init --template research --path my-kb
 cd my-kb
 ```
 
-Templates available: `research`, `software`, `zettelkasten`, `intellectual-biography`, `movement`, `empty`.
+Templates in core: `research`, `research-queue`, `software`, `zettelkasten`, `intellectual-biography`, `movement`, `task` and `empty`. Installed extensions add their own (with the shipped extensions, `encyclopedia`, `journalism-investigation`, `known-entities` and `social`); `pyrite init --help` lists every one.
 
 `pyrite init` does not run `git init` for you. If you want every change versioned from the start, initialize git yourself.
 
@@ -61,8 +61,8 @@ pyrite create -k my-kb --type note --title "Switch to async standups" \
 ## Search
 
 ```bash
-# Keyword search
-pyrite search "career transition" -k my-kb
+# Keyword search (every word you type must appear in the entry)
+pyrite search "consulting" -k my-kb
 
 # Semantic search (finds conceptually related content)
 # The first semantic search downloads the embedding model (~90 MB, one time).
@@ -107,6 +107,6 @@ goes from nothing to an agent-written research KB. CI runs it as a test.
 
 ## What just happened
 
-Pyrite created markdown files with YAML frontmatter in a git-versioned directory. It built a SQLite FTS5 index on top for fast search, and the MCP server exposes that index to any AI agent.
+Pyrite created markdown files with YAML frontmatter in a plain directory. It built a SQLite FTS5 index on top for fast search, and the MCP server exposes that index to any AI agent. The directory is not a git repository until you run `git init` in it.
 
 Your files are the source of truth. The index is derived. Rebuild it any time with `pyrite index build`.

@@ -238,12 +238,12 @@ pip install -e extensions/reading-list
 python -c "from pyrite.plugins.registry import get_registry; print(get_registry().list_plugins())"
 
 # Create entries using the new type
-pyrite create --type reading --title "Designing Data-Intensive Applications" \
+pyrite create -k my-kb --type reading --title "Designing Data-Intensive Applications" \
   --body "Kleppmann's guide to distributed systems." \
   --tags "engineering,distributed-systems"
 
 # Search works immediately
-pyrite search "distributed systems"
+pyrite search "distributed systems" -k my-kb"
 ```
 
 ## Going further
