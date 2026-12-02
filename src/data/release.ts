@@ -7,7 +7,7 @@
  * Verify the counts against the source, not the README:
  *   mcpTools  -> `pyrite mcp --help`, whose counts are generated from the live
  *                tool registry. The tiers are CUMULATIVE and include plugin
- *                tools: read 66, write = read + 31, admin = write + 9. Do not
+ *                tools: read 66, write = read + 35, admin = write + 9. Do not
  *                use the READ_TOOLS/WRITE_TOOLS/ADMIN_TOOLS dicts in
  *                tool_schemas.py — those are core tools only and undercount
  *                the exposed surface.
@@ -16,34 +16,35 @@
  *   tests -> python -m pytest --collect-only -q | tail -1
  */
 export const release = {
-  version: "0.26.4",
-  date: "2026-11-18",
-  url: "https://github.com/pyrite-wiki/pyrite/releases/tag/v0.26.4",
+  version: "0.26.5",
+  date: "2026-12-01",
+  url: "https://github.com/pyrite-wiki/pyrite/releases/tag/v0.26.5",
   /** Set true when a release carries fixes users should upgrade for. */
-  security: false,
-  securityNote: "",
+  security: true,
+  securityNote:
+    "Upgrade if you run Pyrite as a server, over MCP on HTTP, or with anyone else's agents or accounts. A network caller is told no server path and never sees git's own output, a commit holds only the KB's own content, only a task's holder can complete or remove it, and export writes stay inside the folder you chose.",
   /** One line for the homepage banner. Keep it short: it sits beside the version. */
-  bannerNote: "A create stores the type you named, and one unreadable KB no longer stops every command. Read the upgrade notes: -f key=a,b no longer splits on commas.",
-  /** The headline for this release, from the 0.26.4 release notes. */
+  bannerNote: "Security release: upgrade. A network caller sees no server path or git output, and a commit holds only the KB's own content. Read the upgrade notes.",
+  /** The headline for this release, from the 0.26.5 release notes. */
   headline:
-    "Note typing and symlink identity: a create stores the type you named, a link to another entry file of the same KB is an alias of that entry, and a KB, folder or kb.yaml Pyrite cannot read no longer stops every command or empties the index: it is named, and its rows are kept.",
+    "A security release: a network caller is told no server filesystem path and sees Pyrite's own classification of a git outcome, never git's output; a commit holds only the KB's own content and says what it left out; every write and removal of a task file meets the holder rule; and `pyrite task start`, `task park` and `search --batch` are new.",
 } as const;
 
 export const counts = {
   /** Total tools exposed at the admin tier — the full surface. */
-  mcpTools: 106,
+  mcpTools: 110,
   /** Cumulative per tier, plugin tools included. */
   mcpRead: 66,
-  mcpWrite: 97,
-  mcpAdmin: 106,
+  mcpWrite: 101,
+  mcpAdmin: 110,
   /** Tools each tier adds on top of the one below it. */
-  mcpWriteAdds: 31,
+  mcpWriteAdds: 35,
   mcpAdminAdds: 9,
   extensions: 5,
   extensionPoints: 20,
   entryTypes: 11,
-  /** `pytest --collect-only` at v0.26.3: 26066/26092 collected (collected, not passing). NOT re-measured for v0.26.4. */
-  tests: "26,000+",
+  /** `pytest --collect-only` at v0.26.5: 39183/39209 collected (collected, not passing). */
+  tests: "39,000+",
 } as const;
 
 /**
@@ -68,6 +69,10 @@ export const status = {
         "Accounts, per-KB permissions, anonymous readers and shared or internet-facing servers. They work, and every release closes more gaps, but they are not yet a boundary between people who should not see each other's data.",
     },
     {
+      name: "Web UI and pyrite serve",
+      detail: "Outside the supported single-operator CLI and MCP surface.",
+    },
+    {
       name: "Postgres backend",
       detail: "The SQLite index is the supported one.",
     },
@@ -84,7 +89,7 @@ export const status = {
 } as const;
 
 /**
- * Community figures as of v0.26.4 (tag 2026-11-18, measured 2026-12-01).
+ * Community figures as of v0.26.5 (tag 2026-12-01, measured 2026-12-01).
  * Measured, not asserted (RELEASING.md section 2a):
  *   mergedPrs/outsidePrs -> `gh pr list --state merged`, merged on or before
  *     the tag, bots (dependabot) excluded. outsidePrs = not by the maintainer.
@@ -93,6 +98,9 @@ export const status = {
  *     GitHub login: Saturday-boyi's commits are Gambit-Checkmate's (the same
  *     account owns that email); the co-author credit on sb123sb123's PRs for
  *     the name 张峻祎 is counted as sb123sb123 (not confirmed by the person).
+ *   Cutoff: PRs merged by the tagged commit's time (2026-12-01T22:29:30Z).
+ *   One credited co-author ("Rudra", a trailer on #1820) has no resolvable
+ *   login and is NOT counted.
  *   deletedAccounts -> people with code in the release whose GitHub account no
  *     longer exists (user id answers 404, so deleted, not renamed): they are
  *     counted but not linked.
@@ -100,74 +108,100 @@ export const status = {
  */
 export const community = {
   /** People with code in the release, the maintainer included. */
-  people: 60,
-  outsideContributors: 59,
+  people: 87,
+  outsideContributors: 86,
   /** The release the site last compared against, and its outside contributors. */
   previousVersion: "0.24.3",
   outsideContributorsAtPrevious: 6,
-  mergedPrs: 729,
-  outsidePrs: 279,
+  mergedPrs: 876,
+  outsidePrs: 370,
   /** Open PRs on 2026-12-01, and how many of them are from contributors. */
   openPrs: 17,
   openPrsFromContributors: 17,
   /** Outside contributors whose GitHub account has since been deleted. */
-  deletedAccounts: 4,
+  deletedAccounts: 5,
   /** GitHub logins that resolve, most merged work first, then credited-only. */
   contributors: [
     "ANO3457",
     "makiaveli1",
     "sb123sb123",
+    "daichunghy",
     "prateeknitcse",
+    "Mohit-Gaur75",
+    "flipcyde101",
     "jinchuntan",
     "swastiktawate",
-    "Mohit-Gaur75",
+    "Lorenzo-grt",
     "nosmile99",
+    "yunusarda-sudo",
+    "DhyaanKanoja11",
     "berkay-byte",
     "AbelTomato",
-    "AsyncLegs",
     "KingEmma7",
-    "Lorenzo-grt",
+    "onmyownpace",
+    "AsyncLegs",
     "sarankumar1325",
+    "zhongxiao-chang",
     "ayushkrsingh946",
     "deepit20",
     "Enard52",
     "fatihcvs",
     "hiyouwhatsapp",
     "jdotc1",
+    "maoji-y",
+    "O1sumitkumar",
+    "prascli",
     "rahul05ranjan",
     "tnalbant",
     "Vamsi-2581",
-    "zhongxiao-chang",
+    "Gambit-Checkmate",
+    "Aadithya-kl",
+    "ashutoshpalhare",
+    "Burakceliks",
+    "Crazy-ChenMiLin",
     "dbdefault",
-    "DYNOSuprovo",
+    "DEMONCODEX",
     "fate-lab",
     "fathirramadhan-web",
     "feliperzk",
     "gabbyb-cloud",
-    "Gambit-Checkmate",
+    "harshacreate",
+    "Hdosseh1",
     "ijazabdullah127",
+    "jay23606",
     "kudala-bharani",
     "masyarakatai",
+    "Mr-Neutr0n",
     "Mr45401",
+    "MurphyforCrystal",
     "nightcityblade",
     "Nip27",
-    "O1sumitkumar",
     "P-r-e-m-i-u-m",
+    "pawangopallavudya-commits",
     "Plastic-time",
     "pratham8499",
     "premiuslol",
     "Primaverah",
+    "qwist1233-cpu",
+    "Sandro850",
     "sbdhkfl",
     "ShivanshShukla",
     "Sinkleberg",
     "Sonike",
+    "Src-Bhavesh",
     "Uddoo",
+    "xevansmithx-del",
     "xuu33030",
     "YaoSong808",
+    "yogeshchoudhary555",
     "ZhaoYJ9",
     "zhengdaodeguL",
+    "DYNOSuprovo",
     "aazminu",
-    "rupayon123",
+    "Guilherme-M-Mateus",
+    "hansazilinon-art",
+    "lyshuen",
     "qiaobochi040726-source",
+    "rupayon123",
   ],
 } as const;
